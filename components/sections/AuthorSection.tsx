@@ -21,18 +21,18 @@ export default function AuthorSection() {
           <div className="relative mx-auto w-fit">
             <div data-magnetic className="relative">
               <Polaroid
-                src="/images/portrait-placeholder.jpg"
-                alt="A placeholder frame awaiting a favorite photo of Cherie"
-                caption="a favorite photo goes here"
+                src="/images/cherie-portrait.jpg"
+                alt="Cherie Wolfe sipping from a handmade ceramic mug beside a tall stack of well-loved books"
+                caption="books, tea & story ideas"
                 rotate={-4}
                 className="scale-100 sm:scale-110"
                 sizes="(max-width: 768px) 70vw, 26vw"
               />
             </div>
             <HandNote className="absolute -right-16 top-2 hidden rotate-6 text-coral-deep md:block">
-              (this space is
+              (yes, the book stack
               <br />
-              waiting for you)
+              is real)
             </HandNote>
           </div>
 
@@ -94,9 +94,9 @@ export default function AuthorSection() {
           </div>
         </div>
 
-        {/* decorative portrait placeholder note */}
+        {/* decorative note under the portrait */}
         <p className="mt-16 text-center text-xs leading-relaxed text-ink-soft/60">
-          Note: the photo frame above is a temporary placeholder — a real portrait of Cherie will take its place.
+          Photo straight from Cherie&#39;s Instagram — follow along at @writing.with.cherie for more.
         </p>
       </div>
     </section>

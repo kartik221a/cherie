@@ -8,7 +8,9 @@ export default function Postmark({ className = "" }: { className?: string }) {
         </defs>
         <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" strokeWidth="1.6" strokeDasharray="2.5 4" />
         <circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" strokeWidth="1.2" />
-        <g className="origin-center animate-spin-slow" style={{ transformBox: "fill-box" }}>
+        {/* Rotate around the SVG viewBox center (60,60) — NOT the text bounding box.
+            fill-box made the origin drift off-center, so the ring visibly wobbled/orbited. */}
+        <g className="origin-center animate-spin-slow will-change-transform" style={{ transformBox: "view-box" }}>
           <text fontSize="10.5" letterSpacing="3.1" fill="currentColor" fontFamily="var(--font-sans)" fontWeight="600">
             <textPath href="#postmark-circle" startOffset="0">
               SUMMER OF &#39;94 · WRITING WITH CHERIE ·

@@ -31,17 +31,17 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="relative mx-auto w-fit">
             <Polaroid
-              src="/images/portrait-placeholder.jpg"
-              alt="Placeholder frame awaiting a favorite photo of Cherie"
-              caption="a favorite photo goes here"
+              src="/images/cherie-portrait.jpg"
+              alt="Cherie Wolfe sipping from a handmade ceramic mug beside a tall stack of well-loved books"
+              caption="the author, mid-sip"
               rotate={-4}
               className="sm:scale-105"
               sizes="(max-width: 768px) 70vw, 26vw"
             />
-            <HandNote className="absolute -right-14 top-4 hidden rotate-6 text-coral-deep md:block">
-              photo
+            <HandNote className="absolute -right-24 top-10 hidden rotate-6 text-coral-deep md:block">
+              (hi, that&#39;s
               <br />
-              coming soon
+              me!)
             </HandNote>
           </div>
 

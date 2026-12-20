@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  /* ————— Summer of '94 palette ————— */
+  --color-cream: #f5ebdd;
+  --color-ivory: #fbf4e6;
+  --color-paper: #f9efe0;
+  --color-sand: #eedfc7;
+  --color-sunset: #e9b58b;
+  --color-coral: #c77b65;
+  --color-coral-deep: #a95843;
+  --color-sage: #a8b9b1;
+  --color-sage-deep: #5f7269;
+  --color-sky: #a9c6d5;
+  --color-espresso: #49372f;
+  --color-coffee: #33241d;
+  --color-night: #221712;
+  --color-gold: #d5ad68;
+  --color-ink: #3d2e26;
+  --color-ink-soft: #7d6a5c;
+  --color-line: #e3d2b9;
+
+  /* ————— Typography ————— */
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-editorial: var(--font-playfair), Georgia, serif;
+  --font-hand: var(--font-caveat), "Segoe Script", cursive;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* ————— Shadows ————— */
+  --shadow-postcard: 0 1px 2px rgba(73, 55, 47, 0.08), 0 14px 34px -14px rgba(73, 55, 47, 0.28);
+  --shadow-lift: 0 30px 60px -20px rgba(38, 26, 20, 0.4);
+  --shadow-inset-paper: inset 0 0 40px rgba(169, 88, 67, 0.06);
+
+  /* ————— Animations ————— */
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-spin-slow: spin-slow 26s linear infinite;
+  --animate-float-soft: float-soft 7s ease-in-out infinite;
+  --animate-float-soft-2: float-soft 9s ease-in-out 1.2s infinite;
+  --animate-sway: sway 12s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0px) rotate(var(--float-rot, 0deg)); }
+    50% { transform: translateY(-12px) rotate(var(--float-rot, 0deg)); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(14px, -10px) scale(1.04); }
+    66% { transform: translate(-10px, 8px) scale(0.98); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #c77b65;
+    color: #fbf4e6;
+  }
+  :focus-visible {
+    outline: 2px dashed #a95843;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Warm paper grain texture */
+  .paper-texture {
+    background-color: #f9efe0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.32 0 0 0 0 0.24 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Ruled journal lines */
+  .journal-lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 39px,
+      rgba(169, 88, 67, 0.16) 39px,
+      rgba(169, 88, 67, 0.16) 40px
+    );
+    background-position: 0 12px;
+  }
+
+  /* Hand-drawn squiggle underline */
+  .squiggle {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'%3E%3Cpath d='M0 4 Q 3 1 6 4 T 12 4 T 18 4 T 24 4' fill='none' stroke='%23c77b65' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: 0 100%;
+    background-size: 24px 6px;
+    padding-bottom: 8px;
+  }
+
+  /* Washi tape strip */
+  .tape {
+    position: absolute;
+    width: 92px;
+    height: 28px;
+    background: linear-gradient(105deg, rgba(233, 181, 139, 0.75), rgba(233, 181, 139, 0.55));
+    box-shadow: 0 2px 6px rgba(73, 55, 47, 0.12);
+    opacity: 0.9;
+    backdrop-filter: blur(1px);
+  }
+  .tape::before,
+  .tape::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 8px;
+    height: 100%;
+    background: linear-gradient(to right, rgba(73, 55, 47, 0.14), transparent);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .tape::before { left: 0; clip-path: polygon(0 12%, 60% 0, 60% 100%, 0 88%); }
+  .tape::after { right: 0; clip-path: polygon(40% 0, 100% 12%, 100% 88%, 40% 100%); }
+
+  .tape-sage { background: linear-gradient(105deg, rgba(168, 185, 177, 0.75), rgba(168, 185, 177, 0.55)); }
+  .tape-sky { background: linear-gradient(105deg, rgba(169, 198, 213, 0.8), rgba(169, 198, 213, 0.6)); }
+  .tape-gold { background: linear-gradient(105deg, rgba(213, 173, 104, 0.8), rgba(213, 173, 104, 0.6)); }
+
+  /* Postcard dashed stamp border */
+  .stamp-border {
+    border: 1.5px dashed rgba(169, 88, 67, 0.5);
+  }
+
+  /* Film-strip sprocket holes edge */
+  .film-edge {
+    position: relative;
+  }
+  .film-edge::before,
+  .film-edge::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 14px;
+    background-image: radial-gradient(rgba(251, 244, 230, 0.85) 2.5px, transparent 3px);
+    background-size: 16px 14px;
+    background-position: center;
+    background-color: rgba(34, 23, 18, 0.92);
+  }
+  .film-edge::before { top: 0; }
+  .film-edge::after { bottom: 0; }
+
+  /* Vintage photo treatment */
+  .photo-vintage {
+    filter: sepia(0.22) saturate(0.9) contrast(0.96) brightness(1.02);
+  }
+}
